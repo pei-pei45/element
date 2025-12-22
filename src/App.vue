@@ -2,8 +2,14 @@
 import { ref } from 'vue'
 import Button from './components/button/MyButton.vue'
 import type { ButtonInstance } from './components/button/type'
+import Collapse from './components/collapse/Collapse.vue'
+import CollapseItem from './components/collapse/CollapseItem.vue'
 
 const buttonRef = ref<ButtonInstance | null>(null)
+
+// collapse
+const activeNames = ref<Array<string | number>>(['1'])
+const accordionActiveName = ref<string | number>('1')
 </script>
 
 <template>
@@ -74,11 +80,6 @@ const buttonRef = ref<ButtonInstance | null>(null)
       </div>
       <div class="demo-row">
         <Button loading>加载中</Button>
-        <Button type="primary" loading>加载中</Button>
-        <Button type="success" loading>加载中</Button>
-        <Button type="warning" loading>加载中</Button>
-        <Button type="danger" loading>加载中</Button>
-        <Button type="info" loading>加载中</Button>
       </div>
     </section>
 
@@ -94,6 +95,36 @@ const buttonRef = ref<ButtonInstance | null>(null)
         <Button plain>默认按钮</Button>
         <Button size="small" plain>小型按钮</Button>
       </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Collapse 折叠面板</h2>
+
+      <h3 class="demo-subtitle">基础用法</h3>
+      <Collapse v-model="activeNames">
+        <CollapseItem name="1" title="一致性">
+          <p>与现实生活一致：与现实生活的流程、逻辑保持一致，遵循用户习惯的语言和概念。</p>
+        </CollapseItem>
+        <CollapseItem name="2" title="反馈">
+          <p>控制反馈：通过界面样式和交互动效让用户可以清晰的感知自己的操作。</p>
+        </CollapseItem>
+        <CollapseItem name="3" title="效率">
+          <p>简化流程：设计简洁直观的操作流程，让用户快速完成目标。</p>
+        </CollapseItem>
+      </Collapse>
+
+      <h3 class="demo-subtitle">手风琴效果</h3>
+      <Collapse v-model="accordionActiveName" accordion>
+        <CollapseItem name="1" title="面板一">
+          <p>手风琴模式下，同时只能展开一个面板。</p>
+        </CollapseItem>
+        <CollapseItem name="2" title="面板二">
+          <p>再次点击当前面板标题可以将其收起。</p>
+        </CollapseItem>
+        <CollapseItem name="3" title="禁用面板" :disabled="true">
+          <p>这个面板被禁用，无法展开或收起。</p>
+        </CollapseItem>
+      </Collapse>
     </section>
   </main>
 </template>
@@ -116,10 +147,18 @@ const buttonRef = ref<ButtonInstance | null>(null)
   color: var(--el-text-color);
 }
 
+.demo-subtitle {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-text-color-regular);
+}
+
 .demo-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+  margin: 10px;
 }
 </style>
