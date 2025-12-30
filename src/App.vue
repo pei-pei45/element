@@ -4,12 +4,69 @@ import Button from './components/button/MyButton.vue'
 import type { ButtonInstance } from './components/button/type'
 import Collapse from './components/collapse/Collapse.vue'
 import CollapseItem from './components/collapse/CollapseItem.vue'
+import Input from './components/input/Input.vue'
+import Select from './components/select/Select.vue'
+import Switch from './components/switch/Switch.vue'
+import Checkbox from './components/checkbox/Checkbox.vue'
+import CheckboxGroup from './components/checkbox/CheckboxGroup.vue'
+import Radio from './components/radio/Radio.vue'
+import RadioGroup from './components/radio/RadioGroup.vue'
+import Dialog from './components/dialog/Dialog.vue'
+import message from './components/message'
+import Tooltip from './components/tooltip/Tooltip.vue'
+import Tag from './components/tag/Tag.vue'
+import Card from './components/card/Card.vue'
 
 const buttonRef = ref<ButtonInstance | null>(null)
 
 // collapse
 const activeNames = ref<Array<string | number>>(['1'])
 const accordionActiveName = ref<string | number>('1')
+
+// input
+const inputValue = ref('Hello')
+const passwordValue = ref('')
+const textareaValue = ref('多行输入示例')
+
+// select
+const selectValue = ref<string | number>('beijing')
+const selectMultiple = ref<Array<string | number>>(['shanghai'])
+const selectOptions = [
+  { label: '北京', value: 'beijing' },
+  { label: '上海', value: 'shanghai' },
+  { label: '广州', value: 'guangzhou' },
+  { label: '深圳', value: 'shenzhen' },
+]
+
+// switch
+const switchValue = ref(true)
+
+// checkbox
+const checkboxValue = ref(false)
+const checkboxGroupValue = ref<Array<string | number>>(['Apple'])
+
+// radio
+const radioValue = ref<string | number>('Option1')
+
+// dialog
+const dialogVisible = ref(false)
+const openDialog = () => {
+  dialogVisible.value = true
+}
+const closeDialog = () => {
+  dialogVisible.value = false
+}
+
+// message
+const showMessage = (type: 'success' | 'warning' | 'info' | 'error') => {
+  message[type]({
+    message: `这是一条 ${type} 消息`,
+    showClose: true,
+  })
+}
+
+// tooltip
+const tooltipContent = '提示内容'
 </script>
 
 <template>
@@ -126,6 +183,125 @@ const accordionActiveName = ref<string | number>('1')
         </CollapseItem>
       </Collapse>
     </section>
+
+    <h1>表单组件</h1>
+
+    <section class="demo-block">
+      <h2>Input 输入框</h2>
+      <div class="demo-row column">
+        <Input v-model="inputValue" placeholder="请输入内容" clearable />
+        <Input v-model="passwordValue" type="password" showPassword placeholder="密码" />
+        <Input v-model="textareaValue" type="textarea" placeholder="多行输入" />
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Select 选择器</h2>
+      <div class="demo-row column">
+        <Select v-model="selectValue" :options="selectOptions" placeholder="请选择城市" clearable />
+        <Select
+          v-model="selectMultiple"
+          multiple
+          :options="selectOptions"
+          placeholder="多选城市"
+          clearable
+        />
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Switch 开关</h2>
+      <div class="demo-row">
+        <Switch v-model="switchValue" activeText="开" inactiveText="关" />
+        <Switch v-model="switchValue" size="small" />
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Checkbox 复选框</h2>
+      <div class="demo-row">
+        <Checkbox v-model="checkboxValue" label="单个复选框" />
+      </div>
+      <div class="demo-row">
+        <CheckboxGroup v-model="checkboxGroupValue">
+          <Checkbox label="Apple" />
+          <Checkbox label="Banana" />
+          <Checkbox label="Pear" />
+        </CheckboxGroup>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Radio 单选框</h2>
+      <div class="demo-row">
+        <RadioGroup v-model="radioValue">
+          <Radio label="Option1">选项一</Radio>
+          <Radio label="Option2">选项二</Radio>
+          <Radio label="Option3">选项三</Radio>
+        </RadioGroup>
+      </div>
+    </section>
+
+    <h1>反馈与展示</h1>
+
+    <section class="demo-block">
+      <h2>Dialog 对话框</h2>
+      <div class="demo-row">
+        <Button type="primary" @click="openDialog">打开 Dialog</Button>
+      </div>
+      <Dialog v-model="dialogVisible" title="提示" width="30%">
+        <span>这是一段对话框内容。</span>
+        <template #footer>
+          <Button @click="closeDialog">取消</Button>
+          <Button type="primary" @click="closeDialog">确定</Button>
+        </template>
+      </Dialog>
+    </section>
+
+    <section class="demo-block">
+      <h2>Message 消息提示</h2>
+      <div class="demo-row">
+        <Button type="success" @click="showMessage('success')">成功</Button>
+        <Button type="warning" @click="showMessage('warning')">警告</Button>
+        <Button type="info" @click="showMessage('info')">信息</Button>
+        <Button type="danger" @click="showMessage('error')">错误</Button>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Tooltip 文字提示</h2>
+      <div class="demo-row">
+        <Tooltip :content="tooltipContent">
+          <Button>悬停显示</Button>
+        </Tooltip>
+        <Tooltip content="点击触发" trigger="click">
+          <Button type="primary">点击显示</Button>
+        </Tooltip>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Tag 标签</h2>
+      <div class="demo-row">
+        <Tag>默认</Tag>
+        <Tag type="success">成功</Tag>
+        <Tag type="info">信息</Tag>
+        <Tag type="warning">警告</Tag>
+        <Tag type="danger" closable>可关闭</Tag>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Card 卡片</h2>
+      <div class="card-grid">
+        <Card header="普通卡片">
+          这是卡片内容区域，可放置文字、图片或自定义元素。
+        </Card>
+        <Card header="悬停阴影" shadow="hover">
+          鼠标悬停时显示阴影效果。
+        </Card>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -160,5 +336,16 @@ const accordionActiveName = ref<string | number>('1')
   gap: 12px;
   align-items: center;
   margin: 10px;
+}
+
+.demo-row.column {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
 }
 </style>
